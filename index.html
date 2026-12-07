@@ -181,7 +181,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <script>
 {
 const L = [
-  { date:"2026-12-03", start:true, theme:"Gasser", r:"Jeg er en fargeløs gass som er tyngre enn luft. Jeg kveler flammer, planter elsker meg, og det er jeg som bobler i julebrusen. Hvem er jeg?", hint:"Formelen min har ett karbonatom og to oksygenatomer." },
+  { date:"2026-12-07", start:true, theme:"Stoffmengde", r:"Jeg er SI-enheten for stoffmengde. Én av meg inneholder omtrent 6,022 · 10²³ partikler, og dere trenger meg når dere regner med molar masse. Hva heter jeg?", hint:"Tallet 6,022 · 10²³ kalles Avogadros tall. Forkortelsen min er like lang som navnet." },
   { date:"2026-12-07", theme:"Grunnstoffer", r:"Jeg er et grunnstoff i gruppe 17. Ved romtemperatur er jeg blåsvarte krystaller, og når jeg damper, blir jeg fiolett. Drypper du meg på en potetskive, blir den blåsvart. Hvem er jeg?", hint:"Grunnstoffsymbolet mitt er I." },
   { date:"2026-12-08", theme:"Beregninger", r:"Dere regnet ut at reaksjonen skulle gi 50 g produkt, men vekta viser 42 g. Det dere faktisk fikk, delt på det dere skulle fått, ganget med 100, er meg. Hva heter jeg, og hvor mange prosent er jeg her?", hint:"Ordet brukes også om hvor mye en åker gir." },
   { date:"2026-12-09", theme:"Analyse", r:"Jeg lages av lav og sitter ofte på små papirstrimler. I syre blir jeg rød, i base blir jeg blå. Hvem er jeg?", hint:"Man snakker om en «…test» når noe avgjørende skal prøves." },
@@ -287,7 +287,7 @@ function fillPanel(i, keepInput) {
   $("pAns").disabled = !!rev; $("pSave").disabled = !!rev;
   let info = "";
   if (!me.navn) info = "Skriv navnet ditt i feltet på forsiden før du lagrer svaret.";
-  else if (s && s.tekst) info = l.start ? "Svaret ditt er lagret. Bonusluka gir ingen bokstav, den første kommer mandag 7. desember." : `Svaret ditt er lagret. Skriv nå første bokstav i svaret ditt i ruta merket ${short(l.date)} under kalenderen. Du kan endre svaret helt til læreren viser fasiten.`;
+  else if (s && s.tekst) info = l.start ? "Svaret ditt er lagret. Bonusluka gir ingen bokstav. Gå videre til luke 1." : `Svaret ditt er lagret. Skriv nå første bokstav i svaret ditt i ruta merket ${short(l.date)} under kalenderen. Du kan endre svaret helt til læreren viser fasiten.`;
   $("pInfo").textContent = info; $("pInfo").classList.toggle("hide", !info);
   if (rev) {
     const ok = s && correct(s.tekst, rev.ok);
