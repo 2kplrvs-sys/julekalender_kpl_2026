@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julekalendergåten 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: varm og leken oppstart på økta, men ryddig nok til at hver elev jobber selv
+   IDEA: en adventskalender bygd som et skap med labskuffer – hver luke en skuffedør med dato
+   PICTURE: luke-rutenettet, med elevens egne bokstaver i ordstripen under
+   COLOUR and TYPE: granbar-grønn, julerød, gull; Bitter + Source Sans 3
+   LAYOUT: tittel og forklaring, navn, luker, ordstripe; lærervisning som tabell elev × luke */
+:root{color-scheme:light dark;--bg:light-dark(#0f3d2e,#0a2219);--card:light-dark(#fff,#15241c);--ink:light-dark(#14201a,#e9f1ec);--mut:light-dark(#5a6b63,#9fb3a8);--red:#b3202b;--red2:light-dark(#b3202b,#ef6b73);--gold:#e8b04b;--soft:light-dark(#eaf2ed,#1b2e24);--line:light-dark(#d6e2db,#28402f);--door:#1d5a44;--ok:light-dark(#1f7a4d,#5fd38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:18px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(22px,4vw,44px) max(4vw,16px);position:relative;z-index:1}
+.hero{display:flex;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.4vw,56px);margin-right:auto}
+.tbtn{background:var(--gold);color:#1a1a1a;border:0;border-radius:12px;padding:10px 18px;min-height:46px;font-weight:700}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.45;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+.how{background:rgba(255,255,255,.07);border:1px solid #2e7d5b;border-radius:18px;padding:16px 20px;margin-bottom:18px}
+.how summary{cursor:pointer;font:800 20px Bitter,serif;color:var(--gold)}
+.how ol{margin:10px 0 4px;padding-left:22px;display:grid;gap:6px;color:#e3efe8}
+.me{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:22px}
+.me label{display:block;font-weight:700;margin-bottom:4px;color:#cfe3d8}
+.me input{min-height:50px;border-radius:12px;border:2px solid #2e7d5b;background:#0b2e22;color:#fff;padding:8px 14px;font-size:18px;width:min(360px,100%)}
+.me .st{font-size:15px;color:#9fc7b1}
+.code{margin:-10px 0 10px;color:#cfe3d8;font-size:15px}.code b{color:var(--gold);letter-spacing:.08em}
+.other{margin-bottom:20px;color:#cfe3d8;font-size:16px}.other summary{cursor:pointer;font-weight:700}.other input{min-height:46px;border-radius:12px;border:2px solid #2e7d5b;background:#0b2e22;color:#fff;padding:6px 12px;font-size:17px;text-transform:uppercase;width:min(240px,100%)}
+.foot{margin-top:28px;text-align:right}.foot a{color:#9fc7b1;font-size:14px}
+.warn{background:#5a1a1f;border-radius:14px;padding:12px 16px;margin-bottom:18px;color:#ffe3e5}
+</style>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="hero">
+    <h1>Julekalendergåten</h1>
+    <button class="tbtn hide" id="modeBtn" type="button">Til elevvisningen</button>
+  </header>
+  <div class="warn hide" id="warn"></div>
+
+  <div id="studentView">
+  <details class="how" id="how" open>
+    <summary>Slik fungerer julekalendergåten</summary>
+    <ol>
+      <li>Skriv navnet ditt i feltet under. Det lagres, så du fortsetter der du slapp neste gang du åpner kalenderen på samme PC. Bytter du PC, bruker du koden din.</li>
+      <li>Hver økt fram til jul åpner det seg en ny luke. Lukene kan bare åpnes på eller etter datoen som står på dem.</li>
+      <li>Les gåten og skriv svaret ditt med egne ord. Står du fast, kan du åpne hintet.</li>
+      <li><b>Første bokstav i svaret ditt</b> er bokstaven til luka. Skriv den selv i riktig rute under kalenderen. Rutene er merket med dato.</li>
+      <li>Når alle ti rutene er fylt ut, danner bokstavene et ord. Skriv ordet i feltet under rutene.</li>
+      <li>Læreren ser svarene dine og viser fasiten for hver luke etter hvert. Da kan du se om du hadde rett.</li>
+    </ol>
+  </details>
+  <div class="me">
+    <div><label for="name">Navnet ditt</label><input id="name" type="text" maxlength="60" placeholder="Fornavn og etternavn" autocomplete="off"></div>
+    <span class="st" id="saveSt"></span>
+  </div>
+  <p class="code" id="codeLine"></p>
+  <details class="other"><summary>Fortsette på en annen PC?</summary>
+    <p>Skriv inn koden din fra den forrige PC-en, så henter kalenderen svarene dine.</p>
+    <form id="codeForm" autocomplete="off"><input id="codeIn" type="text" maxlength="12" placeholder="For eksempel K7Q2-9XB1"> <button class="tbtn" type="submit">Hent svarene mine</button></form>
+    <p class="st" id="codeMsg"></p>
+  </details>
+
+<style>
+.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.door{position:relative;aspect-ratio:3/3.3;border:0;border-radius:16px;background:var(--door);color:#fff;padding:14px;text-align:left;box-shadow:inset 0 0 0 3px #2e7d5b,0 8px 0 #0a2a1f;transition:transform .15s}
+.door:hover:not([disabled]){transform:translateY(-3px)}
+.door .d{font:800 clamp(38px,5vw,54px)/1 Bitter,serif;display:block;margin-top:6px}
+.door .m{font-weight:600;color:#cfe3d8;font-size:15px}
+.door .knob{position:absolute;right:14px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.door .s{position:absolute;left:14px;bottom:12px;right:12px;font-size:14px;font-weight:700;color:var(--gold)}
+.door.start{background:var(--red);box-shadow:inset 0 0 0 3px #e0525c,0 8px 0 #6e1219}
+.door.today{box-shadow:inset 0 0 0 4px var(--gold),0 8px 0 #0a2a1f;animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:inset 0 0 0 4px #fff,0 8px 0 #0a2a1f}}
+.door.done{background:#2e7d5b}
+.door.done .s{color:#fff}
+.door[disabled]{opacity:.5;cursor:default}.door[disabled] .s{color:#9fc7b1}
+.word{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:30px 0 6px}
+.word div{display:grid;gap:4px;justify-items:center}
+.word input{width:clamp(46px,7vw,70px);height:clamp(56px,8.4vw,84px);border-radius:12px;background:rgba(255,255,255,.08);border:2px dashed #2e7d5b;text-align:center;font:800 clamp(28px,4.4vw,44px) Bitter,serif;color:#fff;text-transform:uppercase;padding:0}
+.word input:not(:placeholder-shown){background:var(--gold);border:0;color:#1a1a1a;box-shadow:0 5px 0 #9c7224}
+.word input:disabled{opacity:.45}
+.word input.ok{box-shadow:0 0 0 3px var(--ok),0 5px 0 #9c7224}.word input.feil{box-shadow:0 0 0 3px var(--red2),0 5px 0 #9c7224}
+.word small{font-size:13px;color:#9fc7b1;font-weight:600}
+.sol{display:flex;gap:10px;justify-content:center;align-items:end;flex-wrap:wrap;margin-top:14px}
+.sol input{min-height:50px;border-radius:12px;border:2px solid #2e7d5b;background:#0b2e22;color:#fff;padding:8px 14px;font-size:20px;text-transform:uppercase;letter-spacing:.1em;width:min(300px,100%)}
+.sol label{font-weight:700;color:#cfe3d8;display:block;margin-bottom:4px}
+</style>
+  <section class="doors" id="doors" aria-label="Kalenderluker"></section>
+  <div class="word" id="word" aria-label="Bokstavrutene dine"></div>
+  <div class="sol"><div><label for="sol">Løsningsordet ditt</label><input id="sol" type="text" maxlength="14" placeholder="Fyll rutene først" autocomplete="off"></div></div>
+  </div>
+
+<style>
+.tv{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.tv h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+.tv .lead{color:var(--mut);margin:0 0 14px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font-size:14px;white-space:nowrap}
+.tbl td.c{min-width:110px}
+.tbl td.ok{background:light-dark(#e3f4ea,#173a28)}.tbl td.feil{background:light-dark(#fbe5e7,#3e1a1e)}
+.tbl .L{display:inline-block;min-width:24px;padding:0 6px;border-radius:6px;background:var(--gold);color:#1a1a1a;font-weight:800;text-align:center;margin-right:4px}
+.tbl .L.bad{background:var(--red);color:#fff}
+.tbl .nm{font-weight:700;white-space:nowrap}
+.rev{margin-top:6px;border:0;border-radius:8px;padding:5px 9px;font-size:13px;font-weight:700;background:var(--red);color:#fff;min-height:32px}
+.rev.on{background:var(--ok)}
+.del{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:8px;padding:4px 8px;font-size:13px;min-height:32px}
+.fas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.fas li{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px}
+.empty{color:var(--mut);padding:24px;text-align:center}
+.pw input{min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;font-size:18px;width:min(320px,100%)}
+</style>
+  <section id="teacherView" class="tv hide">
+    <form id="pwForm" autocomplete="off" class="pw"><h2>Lærervisning</h2><p class="lead">Skriv lærerpassordet. Det sjekkes i Google-skriptet ditt.</p>
+      <input id="pw" type="password" placeholder="Lærerpassord"> <button class="b" type="submit">Åpne</button> <span class="res feil" id="pwMsg"></span></form>
+    <div id="tInner" class="hide">
+    <h2>Svarene til elevene</h2>
+    <p class="lead">Grønn celle = riktig svar, rød = feil. Bokstaven elevene har skrevet i ruta står foran svaret. Trykk «Vis fasit» når elevene skal få se løsningen på en luke. Knappen øverst åpner elevvisningen med alle luker åpne, så du kan se gåtene på forhånd. Visningen oppdateres hvert 20. sekund.</p>
+    <div class="tbl"><table><thead id="tHead"></thead><tbody id="tBody"><tr><td class="empty">Laster svar …</td></tr></tbody></table></div>
+    <h3 style="margin-top:22px;font-size:22px">Fasit (bare synlig for deg)</h3>
+    <ul class="fas" id="fasit"></ul>
+    </div>
+  </section>
+  <p class="foot" id="foot"><a href="#laerer">Lærervisning</a></p>
+</div>
+
+<style>
+.panel{position:fixed;inset:0;background:rgba(5,20,14,.78);display:grid;place-items:center;padding:16px;z-index:5}
+.pc{background:var(--card);color:var(--ink);border-radius:22px;max-width:880px;width:100%;max-height:94vh;overflow:auto;padding:clamp(22px,4vw,40px);box-shadow:0 30px 80px rgba(0,0,0,.5);animation:open .35s ease-out}
+@keyframes open{from{transform:perspective(900px) rotateY(-25deg) scale(.92);opacity:0}}
+.pc .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.pc .tag{background:var(--red);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px}
+.pc .tag.g{background:#0f3d2e}
+.pc .x{margin-left:auto;border:0;background:var(--soft);color:var(--ink);border-radius:50%;width:46px;height:46px;font-size:24px;line-height:1}
+.pc h2{font-size:clamp(28px,4vw,42px);margin-bottom:10px}
+.riddle{font-size:clamp(20px,2.5vw,25px);line-height:1.45;margin:0 0 16px}
+.f label{font-weight:700;display:block;margin-bottom:4px}
+.f input{width:100%;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;font-size:19px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.b{min-height:50px;padding:10px 22px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:18px}
+.b.alt{background:var(--soft);color:var(--ink)}
+.b[disabled]{opacity:.5;cursor:default}
+.box{border-radius:14px;padding:12px 16px;margin-top:14px;font-size:18px}
+.hintb{background:var(--soft)}
+.info{background:light-dark(#fff4dc,#3a2f14)}
+.fasbox{background:var(--gold);color:#1a1a1a}
+.fasbox b{font:800 26px Bitter,serif}
+.res{font-weight:800}.res.ok{color:var(--ok)}.res.feil{color:var(--red2)}
+.fasbox .res.ok{color:#145c37}.fasbox .res.feil{color:#8c1720}
+</style>
+<div class="panel hide" id="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="pc">
+    <div class="top"><span class="tag" id="pTag"></span><span class="tag g" id="pTheme"></span><button class="x" id="pClose" type="button" aria-label="Lukk">×</button></div>
+    <h2 id="pTitle">Hvem er jeg?</h2>
+    <p class="riddle" id="pRiddle"></p>
+    <form class="f" id="pForm" autocomplete="off"><label for="pAns">Svaret ditt</label><input id="pAns" type="text" maxlength="80">
+      <div class="btns"><button class="b" type="submit" id="pSave">Lagre svaret</button><button class="b alt" type="button" id="pHint">Vis hint</button></div></form>
+    <div class="box hintb hide" id="pHintBox"></div>
+    <div class="box info hide" id="pInfo"></div>
+    <div class="box fasbox hide" id="pFas"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+{
+const L = [
+  { date:"2026-12-03", start:true, theme:"Gasser", r:"Jeg er en fargeløs gass som er tyngre enn luft. Jeg kveler flammer, planter elsker meg, og det er jeg som bobler i julebrusen. Hvem er jeg?", hint:"Formelen min har ett karbonatom og to oksygenatomer." },
+  { date:"2026-12-07", theme:"Grunnstoffer", r:"Jeg er et grunnstoff i gruppe 17. Ved romtemperatur er jeg blåsvarte krystaller, og når jeg damper, blir jeg fiolett. Drypper du meg på en potetskive, blir den blåsvart. Hvem er jeg?", hint:"Grunnstoffsymbolet mitt er I." },
+  { date:"2026-12-08", theme:"Beregninger", r:"Dere regnet ut at reaksjonen skulle gi 50 g produkt, men vekta viser 42 g. Det dere faktisk fikk, delt på det dere skulle fått, ganget med 100, er meg. Hva heter jeg, og hvor mange prosent er jeg her?", hint:"Ordet brukes også om hvor mye en åker gir." },
+  { date:"2026-12-09", theme:"Analyse", r:"Jeg lages av lav og sitter ofte på små papirstrimler. I syre blir jeg rød, i base blir jeg blå. Hvem er jeg?", hint:"Man snakker om en «…test» når noe avgjørende skal prøves." },
+  { date:"2026-12-10", theme:"Reaksjoner", r:"Når jeg skjer, blir omgivelsene varmere. Et brennende stearinlys, en håndvarmer i lomma og en syre som blandes med vann er eksempler på meg. Hva kaller vi en slik reaksjon?", hint:"Det motsatte ordet er endoterm." },
+  { date:"2026-12-11", theme:"Separasjon", r:"Jeg skiller fast stoff fra væske ved hjelp av et porøst materiale. Kaffetrakteren gjør meg hver morgen, og på lab bruker du trakt og papir. Hva heter separasjonsmetoden?", hint:"Tenk på kaffe…" },
+  { date:"2026-12-14", theme:"Labutstyr", r:"Jeg er et kjegleformet glass med flat bunn og smal hals, oppkalt etter en tysk kjemiker. Jeg er perfekt til titrering, fordi du kan virvle væsken uten å søle. Hvem er jeg?", hint:"Kjemikeren het Emil." },
+  { date:"2026-12-15", theme:"Korrosjon", r:"Jeg er rødbrun og flassete og kommer når jern møter oksygen og vann. Saltet på vinterveiene gjør meg raskere. Hva er jeg?", hint:"Det er et kort ord på fire bokstaver." },
+  { date:"2026-12-16", theme:"Atomer", r:"Vi er atomer av samme grunnstoff med like mange protoner, men ulikt antall nøytroner. Karbon-14 er en av oss og brukes til å aldersbestemme gamle funn. Hva kalles vi?", hint:"«Iso» betyr lik, og «topos» betyr sted." },
+  { date:"2026-12-17", theme:"Elektrokjemi", r:"Jeg bruker elektrisk strøm til å drive fram en reaksjon som ikke går av seg selv. Slik lages aluminium i Norge, og slik kan vann spaltes til hydrogen og oksygen. Hva heter prosessen?", hint:"Elektro + et gresk ord for å løse opp." },
+  { date:"2026-12-18", theme:"Syrer og baser", r:"Syre og base møtes, og resultatet blir salt og vann. På renseanlegget og i titreringen på lab bruker vi meg for å få pH nær 7. Hva heter reaksjonen?", hint:"Det blir verken surt eller basisk." },
+];
+const API = window.JULE_API || "";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s || "").toLowerCase().replace(/₂/g,"2").replace(/[^a-z0-9æøå]/g, "");
+const today = (() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); })();
+const DAYS = ["søndag","mandag","tirsdag","onsdag","torsdag","fredag","lørdag"];
+const label = s => { const [y,m,d] = s.split("-").map(Number); return DAYS[new Date(y, m-1, d).getDay()] + " " + d + ". des"; };
+const short = s => Number(s.slice(8)) + ".12";
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
+const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } };
+
+async function api(body) {
+  if (!API) throw new Error("Mangler adresse i config.js");
+  const r = await fetch(API, { method: "POST", body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.feil || "Ukjent feil");
+  return j;
+}
+
+function newId() { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 8; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
+let id = ls("jk26_id"); if (!id || !/^[A-Z0-9]{8}$/.test(id)) { id = newId(); ls("jk26_id", id); }
+const fmtCode = c => c.slice(0, 4) + "-" + c.slice(4);
+
+let me = { navn: "", svar: {}, bokstav: {}, ord: "" };
+try { const c = JSON.parse(ls("jk26_me") || "null"); if (c) me = c; } catch (e) {}
+let apen = {}, mode = "elev", openAll = false, cur = -1, loaded = false;
+let T = { pw: ss("jk26_pw") || "", rows: [], fasit: null, apen: [] };
+
+const isOpen = i => openAll || L[i].date <= today;
+const correct = (txt, ok) => { const n = norm(txt); return !!n && (ok || []).some(o => n.includes(norm(o))); };
+
+/* ---------- lagring ---------- */
+let saving = false, dirty = false, saveMsg = "Lagret";
+function save(msg) {
+  ls("jk26_me", JSON.stringify(me));
+  dirty = true; saveMsg = msg || "Lagret";
+  flush();
+}
+async function flush() {
+  if (saving || !dirty || !loaded) return;
+  saving = true; dirty = false;
+  $("saveSt").textContent = "Lagrer …";
+  try {
+    const j = await api({ action: "kalLagre", id, data: me });
+    apen = j.apen || {};
+    if (!dirty) { me.svar = j.me.svar; }
+    $("saveSt").textContent = saveMsg;
+  } catch (e) {
+    dirty = true;
+    $("saveSt").textContent = "Ikke lagret ennå (" + e.message + "). Prøver igjen …";
+    setTimeout(flush, 8000);
+  }
+  saving = false;
+  if (dirty) flush(); else renderStudent();
+}
+
+/* ---------- elevvisning ---------- */
+function renderDoors() {
+  $("doors").innerHTML = L.map((l, i) => {
+    const can = isOpen(i), has = !!(me.svar[i] && me.svar[i].tekst), rev = apen[i];
+    const cls = ["door", l.start ? "start" : "", has ? "done" : "", l.date === today && !has ? "today" : ""].join(" ");
+    const s = !can ? "Låst" : rev ? (has && correct(me.svar[i].tekst, rev.ok) ? "Fasit: riktig!" : "Fasit er vist") : has ? "Svar lagret" : l.date === today ? "Åpne i dag!" : "Klar";
+    return `<button class="${cls}" type="button" data-i="${i}" ${can ? "" : "disabled"} aria-label="Luke ${label(l.date)}, ${s}">
+      ${has ? "" : '<span class="knob"></span>'}<span class="m">${l.start ? "Bonusluke" : "Luke " + i}</span><span class="d">${l.start ? "★" : Number(l.date.slice(8))}</span>
+      <span class="m">${label(l.date)}</span><span class="s">${s}</span></button>`;
+  }).join("");
+}
+function renderWord() {
+  const ae = document.activeElement, focused = ae && ae.dataset ? ae.dataset.w : null;
+  $("word").innerHTML = L.map((l, i) => {
+    if (i === 0) return "";
+    const has = !!(me.svar[i] && me.svar[i].tekst), v = me.bokstav[i] || "";
+    const cls = apen[i] && v ? (v.toUpperCase() === apen[i].L ? "ok" : "feil") : "";
+    return `<div><input data-w="${i}" class="${cls}" maxlength="1" value="${esc(v)}" placeholder=" " ${has ? "" : "disabled"} aria-label="Bokstav for luke ${label(l.date)}"><small>${short(l.date)}</small></div>`;
+  }).join("");
+  if (focused) { const el = document.querySelector(`[data-w="${focused}"]`); if (el) el.focus(); }
+  const full = L.every((l, i) => i === 0 || me.bokstav[i]);
+  $("sol").disabled = !full;
+  if (document.activeElement !== $("sol")) $("sol").value = me.ord || "";
+}
+function renderStudent() {
+  if (document.activeElement !== $("name")) $("name").value = me.navn || "";
+  $("codeLine").innerHTML = `Koden din: <b>${fmtCode(id)}</b>. Skriv den ned hvis du vil fortsette på en annen PC.`;
+  renderDoors(); renderWord();
+  if (cur >= 0 && !$("panel").classList.contains("hide")) fillPanel(cur, true);
+}
+function fillPanel(i, keepInput) {
+  const l = L[i], s = me.svar[i], rev = apen[i];
+  $("pTag").textContent = (l.start ? "Bonusluke · " : "Luke " + i + " · ") + label(l.date);
+  $("pTheme").textContent = l.theme; $("pRiddle").textContent = l.r; $("pHintBox").textContent = "Hint: " + l.hint;
+  if (!keepInput) $("pAns").value = s ? s.tekst : "";
+  $("pAns").disabled = !!rev; $("pSave").disabled = !!rev;
+  let info = "";
+  if (!me.navn) info = "Skriv navnet ditt i feltet på forsiden før du lagrer svaret.";
+  else if (s && s.tekst) info = l.start ? "Svaret ditt er lagret. Bonusluka gir ingen bokstav, den første kommer mandag 7. desember." : `Svaret ditt er lagret. Skriv nå første bokstav i svaret ditt i ruta merket ${short(l.date)} under kalenderen. Du kan endre svaret helt til læreren viser fasiten.`;
+  $("pInfo").textContent = info; $("pInfo").classList.toggle("hide", !info);
+  if (rev) {
+    const ok = s && correct(s.tekst, rev.ok);
+    $("pFas").innerHTML = `<b>Fasit: ${esc(rev.a)}</b><br>${esc(rev.exp || "")}` +
+      (s ? `<br><span class="res ${ok ? "ok" : "feil"}">${ok ? "Du svarte riktig!" : "Ditt svar: «" + esc(s.tekst) + "». Det var ikke helt riktig."}</span>` : "") +
+      (rev.fact ? `<br><br><b style="font-size:18px">Visste du?</b> ${esc(rev.fact)}` : "") + (rev.talk ? `<br><b style="font-size:18px">Snakk sammen:</b> ${esc(rev.talk)}` : "");
+  }
+  $("pFas").classList.toggle("hide", !rev);
+}
+function openDoor(i) { cur = i; $("pHintBox").classList.add("hide"); fillPanel(i); $("panel").classList.remove("hide"); if (!$("pAns").disabled) $("pAns").focus(); }
+function closePanel() { $("panel").classList.add("hide"); const b = document.querySelector(`.door[data-i="${cur}"]`); cur = -1; if (b) b.focus(); }
+
+$("doors").addEventListener("click", e => { const b = e.target.closest(".door"); if (b && !b.disabled) openDoor(+b.dataset.i); });
+$("pHint").addEventListener("click", () => $("pHintBox").classList.remove("hide"));
+$("pClose").addEventListener("click", closePanel);
+$("panel").addEventListener("click", e => { if (e.target.id === "panel") closePanel(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("panel").classList.contains("hide")) closePanel(); });
+$("pForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const t = $("pAns").value.trim();
+  if (!me.navn) { $("pInfo").textContent = "Skriv navnet ditt i feltet på forsiden først, så vet læreren hvem som har svart."; $("pInfo").classList.remove("hide"); return; }
+  if (!t || apen[cur]) return;
+  me.svar[cur] = { tekst: t.slice(0, 80), t: Date.now() };
+  save("Svaret er lagret"); renderStudent();
+});
+let nameT = null;
+$("name").addEventListener("input", () => { clearTimeout(nameT); nameT = setTimeout(() => { me.navn = $("name").value.trim().slice(0, 60); save("Navnet er lagret"); renderStudent(); }, 800); });
+let letT = null;
+$("word").addEventListener("input", e => {
+  const el = e.target.closest("[data-w]"); if (!el) return;
+  const v = el.value.replace(/[^a-zA-ZæøåÆØÅ]/g, "").slice(0, 1).toUpperCase(); el.value = v;
+  me.bokstav[el.dataset.w] = v; renderWord();
+  clearTimeout(letT); letT = setTimeout(() => save("Bokstaven er lagret"), 600);
+});
+let solT = null;
+$("sol").addEventListener("input", () => { clearTimeout(solT); solT = setTimeout(() => { me.ord = $("sol").value.trim().toUpperCase().slice(0, 14); save("Løsningsordet er lagret"); }, 800); });
+$("codeForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const c = $("codeIn").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (c.length !== 8) { $("codeMsg").textContent = "Koden har 8 tegn, for eksempel K7Q2-9XB1."; return; }
+  $("codeMsg").textContent = "Henter …";
+  try {
+    const j = await api({ action: "kalHent", id: c });
+    if (!j.me) { $("codeMsg").textContent = "Fant ingen svar med den koden. Sjekk at den er skrevet riktig."; return; }
+    id = c; ls("jk26_id", id); me = { navn: j.me.navn || "", svar: j.me.svar || {}, bokstav: j.me.bokstav || {}, ord: j.me.ord || "" };
+    ls("jk26_me", JSON.stringify(me)); apen = j.apen || {};
+    $("codeMsg").textContent = "Svarene dine er hentet."; $("codeIn").value = ""; renderStudent();
+  } catch (x) { $("codeMsg").textContent = "Fikk ikke kontakt (" + x.message + ")."; }
+});
+
+/* ---------- lærervisning ---------- */
+function renderTeacher() {
+  const ok = !!T.fasit;
+  $("pwForm").classList.toggle("hide", ok); $("tInner").classList.toggle("hide", !ok);
+  $("modeBtn").classList.toggle("hide", !ok);
+  if (!ok) return;
+  const F = T.fasit.luker, A = new Set(T.apen);
+  $("tHead").innerHTML = `<tr><th>Elev</th>${L.map((l, i) => `<th>${l.start ? "★ " : ""}${short(l.date)}<br><button class="rev ${A.has(i) ? "on" : ""}" type="button" data-rev="${i}">${A.has(i) ? "Fasit vist" : "Vis fasit"}</button></th>`).join("")}<th>Ord</th><th>Riktige</th><th></th></tr>`;
+  if (!T.rows.length) { $("tBody").innerHTML = `<tr><td colspan="${L.length + 4}" class="empty">Ingen elever har svart ennå.</td></tr>`; }
+  else {
+    const sorted = [...T.rows].sort((a, b) => (a.d.navn || "~").localeCompare(b.d.navn || "~", "nb"));
+    $("tBody").innerHTML = sorted.map(({ id: rid, d }) => {
+      let n = 0;
+      const cells = L.map((l, i) => {
+        const s = d.svar && d.svar[i], b = d.bokstav && d.bokstav[i];
+        if (!s || !s.tekst) return `<td class="c"></td>`;
+        const okk = correct(s.tekst, F[i].ok); if (okk) n++;
+        const lok = !F[i].L || (b || "").toUpperCase() === F[i].L;
+        return `<td class="c ${okk ? "ok" : "feil"}">${b ? `<span class="L ${lok ? "" : "bad"}">${esc(b)}</span>` : ""}${esc(s.tekst)}</td>`;
+      }).join("");
+      const ordOk = d.ord ? norm(d.ord) === norm(T.fasit.ord) : null;
+      return `<tr><td class="nm">${esc(d.navn || "Uten navn")}<br><small style="color:var(--mut);font-weight:400">${esc(fmtCode(rid))}</small></td>${cells}<td class="${ordOk === null ? "" : ordOk ? "ok" : "feil"}">${esc(d.ord || "")}</td><td><b>${n}</b>/${L.length}</td><td><button class="del" type="button" data-del="${esc(rid)}">Slett</button></td></tr>`;
+    }).join("");
+  }
+  $("fasit").innerHTML = L.map((l, i) => `<li><b>${l.start ? "★" : short(l.date)}${F[i].L ? " – " + esc(F[i].L) : ""}:</b> ${esc(F[i].a)}</li>`).join("") + `<li><b>Løsningsord:</b> ${esc(T.fasit.ord)}</li>`;
+}
+async function teacherCall(body) {
+  const j = await api(Object.assign({ pw: T.pw }, body));
+  T.rows = j.rows || []; T.fasit = j.fasit; T.apen = j.apen || [];
+  renderTeacher();
+}
+$("pwForm").addEventListener("submit", async e => {
+  e.preventDefault(); T.pw = $("pw").value; $("pwMsg").textContent = "Sjekker …";
+  try { await teacherCall({ action: "kalLaerer" }); ss("jk26_pw", T.pw); $("pwMsg").textContent = ""; }
+  catch (x) { $("pwMsg").textContent = x.message === "Feil passord" ? "Feil passord." : "Fikk ikke kontakt (" + x.message + ")."; T.fasit = null; renderTeacher(); }
+});
+let armedDel = null;
+$("teacherView").addEventListener("click", async e => {
+  const r = e.target.closest("[data-rev]"), d = e.target.closest("[data-del]");
+  if (r) { r.disabled = true; r.textContent = "…"; try { await teacherCall({ action: "kalVis", luke: +r.dataset.rev, vis: !T.apen.includes(+r.dataset.rev) }); } catch (x) { r.textContent = "Feilet"; } }
+  if (d) {
+    if (armedDel !== d.dataset.del) { armedDel = d.dataset.del; d.textContent = "Bekreft"; setTimeout(() => { if (armedDel === d.dataset.del) { armedDel = null; d.textContent = "Slett"; } }, 4000); return; }
+    armedDel = null; d.textContent = "…"; try { await teacherCall({ action: "kalSlett", id: d.dataset.del }); } catch (x) { d.textContent = "Feilet"; }
+  }
+});
+function route() {
+  const t = location.hash === "#laerer";
+  mode = t ? "laerer" : "elev";
+  openAll = !t && ss("jk26_open") === "1" && !!T.fasit;
+  $("studentView").classList.toggle("hide", t); $("teacherView").classList.toggle("hide", !t); $("foot").classList.toggle("hide", t);
+  $("modeBtn").textContent = t ? "Elevvisning (alle luker åpne)" : "Tilbake til lærervisning";
+  $("modeBtn").classList.toggle("hide", !T.fasit);
+  if (t) { renderTeacher(); if (T.pw && !T.fasit) teacherCall({ action: "kalLaerer" }).catch(() => { T.pw = ""; ss("jk26_pw", null); renderTeacher(); }); }
+  else renderStudent();
+}
+$("modeBtn").addEventListener("click", () => {
+  if (mode === "laerer") { ss("jk26_open", "1"); location.hash = ""; }
+  else { ss("jk26_open", null); location.hash = "laerer"; }
+});
+window.addEventListener("hashchange", route);
+setInterval(() => { if (mode === "laerer" && T.fasit) teacherCall({ action: "kalLaerer" }).catch(() => {}); }, 20000);
+setInterval(async () => { if (mode === "elev" && loaded && !saving) { try { const j = await api({ action: "kalHent", id }); apen = j.apen || {}; renderStudent(); } catch (e) {} } }, 60000);
+
+$("snow").innerHTML = Array.from({length: 36}, () => { const z = 3 + Math.random()*5; return `<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s"></i>`; }).join("");
+
+/* ---------- oppstart ---------- */
+route();
+if (me.navn) $("how").open = false;
+(async () => {
+  if (!API) { $("warn").textContent = "Kalenderen er ikke koblet til Google ennå. Læreren må lime inn adressen til Apps Script i config.js."; $("warn").classList.remove("hide"); return; }
+  $("saveSt").textContent = "Henter svarene dine …";
+  try {
+    const j = await api({ action: "kalHent", id });
+    apen = j.apen || {};
+    if (j.me) { me = { navn: j.me.navn || "", svar: j.me.svar || {}, bokstav: j.me.bokstav || {}, ord: j.me.ord || "" }; ls("jk26_me", JSON.stringify(me)); }
+    if (me.navn) $("how").open = false;
+    $("saveSt").textContent = j.me ? "Svarene dine er hentet" : "";
+  } catch (e) { $("saveSt").textContent = "Fikk ikke hentet svarene (" + e.message + "). Prøv å laste siden på nytt."; }
+  loaded = true; renderStudent(); flush();
+})();
+}
+
+</script>
+</body>
+</html>
